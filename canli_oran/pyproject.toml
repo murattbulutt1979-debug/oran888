@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "canli-oran"
+version = "1.0.0"
+description = "888scoreonline canlı oran okuyucu (bağımsız araç)"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+canli-oran = "canli_oran.__main__:main"
+
+[tool.setuptools]
+packages = ["canli_oran"]
+package-dir = { "canli_oran" = "." }
