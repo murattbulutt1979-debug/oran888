@@ -47,5 +47,5 @@ Testler ağ isteği yapmaz; sahte yanıt kullanır.
 ## Sınırlar
 
 - Site yalnız HTTP çalışır (HTTPS yok).
-- Yalnız `MS_1X2` ve çizgi tam 2.5 ise `AU_2_5` verilir. Handikap tablosu okunmaz; ilk yarı, karşılıklı gol ve çifte şans oranları bu sitede yok.
+- Yalnız `MS_1X2` ve çizgi tam 2.5 ise `AU_2_5` verilir. Handikap tablosu okunmaz; ilk yarı, karşılıklı gol ve çifte şans oranları bu sitede yoktur.
 - Durum için ikinci bir sayfa (NowGoal) okunur. Bu sayfa açılmazsa araç oranı verir ama `prematch: false` yazar.
