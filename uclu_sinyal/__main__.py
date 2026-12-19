@@ -14,8 +14,13 @@ import json
 import sys
 from pathlib import Path
 
+from dataclasses import asdict
+from datetime import datetime, timezone
+
+from .bet365_motor import bet365_analiz
 from .durum import gercek_veri_durumu
 from .ekran import karar_ekrani_html
+from .veri import anlik_goruntuleri_yukle, kayitlari_yukle, ozet
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -23,6 +28,11 @@ def main(argv: list[str] | None = None) -> int:
     alt = parser.add_subparsers(dest="komut", required=True)
 
     alt.add_parser("durum", help="Gerçek veri kaynaklarının durumunu JSON olarak yazdırır")
+
+    veri = alt.add_parser("veri-dogrula", help="Yerel gerçek veri dosyasını okur ve şemasını doğrular")
+    veri.add_argument("--dosya", required=True, help="JSON/JSONL/CSV/XLSX dosyası veya dizini")
+    veri.add_argument("--tur", choices=("kayit", "anlik"), default="kayit", help="Veri türü")
+    veri.add_argument("--kaynak", choices=("bet365", "polymarket"), default=None, help="Anlık görüntü kaynağı filtresi")
 
     ornek = alt.add_parser("ornek-ekran", help="SENTETİK örnek karar ekranı HTML üretir (gerçek tahmin değil)")
     ornek.add_argument(
@@ -34,6 +44,19 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.komut == "durum":
         print(json.dumps(gercek_veri_durumu(), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.komut == "veri-dogrula":
+        try:
+            if args.tur == "anlik":
+                kayitlar = anlik_goruntuleri_yukle(args.dosya, kaynak=args.kaynak)
+                print(json.dumps({"tur": "anlik", "sayi": len(kayitlar), "kaynak": args.kaynak}, ensure_ascii=False, indent=2))
+            else:
+                kayitlar = kayitlari_yukle(args.dosya)
+                print(json.dumps(ozet(kayitlar), ensure_ascii=False, indent=2))
+        except Exception as exc:
+            print(f"Hata: {exc}", file=sys.stderr)
+            return 2
         return 0
 
     if args.komut == "ornek-ekran":
