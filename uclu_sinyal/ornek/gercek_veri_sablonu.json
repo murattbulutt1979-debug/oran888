@@ -1,0 +1,58 @@
+[
+  {
+    "match_id": "REAL-0001",
+    "kickoff": "2026-01-01T19:00:00+03:00",
+    "home_team": "Ev Takımı",
+    "away_team": "Deplasman Takımı",
+    "veri_turu": "TEMPLATE",
+    "uyari": "Bu dosya şablondur; gerçek veri değildir. Değerleri kendi arşivinizle değiştirin.",
+    "features": {
+      "home_elo": 1520.0,
+      "away_elo": 1485.0,
+      "home_xg_avg": 1.45,
+      "home_xga_avg": 1.10,
+      "away_xg_avg": 1.25,
+      "away_xga_avg": 1.30,
+      "home_form_ppg": 1.80,
+      "away_form_ppg": 1.20,
+      "home_home_ppg": 2.00,
+      "away_away_ppg": 1.10,
+      "home_matches_14d": 3,
+      "away_matches_14d": 4,
+      "home_rest_days": 5,
+      "away_rest_days": 3,
+      "home_goals_for_avg": 1.50,
+      "home_goals_against_avg": 1.00,
+      "away_goals_for_avg": 1.20,
+      "away_goals_against_avg": 1.35,
+      "home_first_half_goal_diff": 0.20,
+      "away_first_half_goal_diff": -0.10,
+      "home_second_half_goal_diff": 0.35,
+      "away_second_half_goal_diff": -0.20,
+      "home_availability": 0.92,
+      "away_availability": 0.88,
+      "home_injuries": 1,
+      "away_injuries": 2
+    },
+    "results": {
+      "MS_1X2": "HOME",
+      "KG": "YES",
+      "AU_2_5": "OVER",
+      "IY_1X2": "DRAW"
+    },
+    "shots": [
+      {
+        "takim": "HOME",
+        "mesafe_m": 12.5,
+        "aci_derece": 28.0,
+        "gol": 0
+      },
+      {
+        "takim": "AWAY",
+        "x_m": 9.0,
+        "y_m": -2.5,
+        "gol": 1
+      }
+    ]
+  }
+]

@@ -67,7 +67,9 @@ class UctanUcaEntegrasyonTestleri(unittest.TestCase):
         self.assertEqual(rapor["polymarket"]["durum"], "VERI_YOK")
         self.assertFalse(rapor["polymarket"]["mevcut"])
         self.assertEqual(rapor["claude"]["durum"], "CLAUDE_ENTEGRASYONU_YOK")
-        self.assertIn("YOK", rapor["mevcut_oran888_projesi"])
+        self.assertIn("Goaloo-Analiz", rapor["oran888_egitim_arsivi"])
+        self.assertIn("VAR", rapor["mevcut_oran888_projesi"])
+        self.assertNotIn("canli_oran_kaynagi", rapor)
 
     def test_sentetik_snapshot_gercek_veri_olarak_isaretlenmez(self):
         kayit = sentetik_kayitlar(2, seed=1)[0]
