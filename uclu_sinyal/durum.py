@@ -27,8 +27,8 @@ def gercek_veri_durumu(simdi: datetime | None = None) -> dict[str, Any]:
     return {
         "paket": "oran888-uclu-sinyal",
         "surum": __version__,
-        "mevcut_oran888_projesi": "YOK — bu çalışma alanında Oran888 dosyası bulunamadı",
-        "oran888_egitim_arsivi": "YOK — gerçek maç/özellik verisi yok",
+        "mevcut_oran888_projesi": "VAR — GitHub: murattbulutt1979-debug/Oran-cek (canlı oranları NowGoal'dan okur)",
+        "oran888_egitim_arsivi": "VAR — GitHub: murattbulutt1979-debug/Goaloo-Analiz/arsiv (günlük CSV: 1X2 açılış/kapanış oranı ve skor)",
         "bet365": {
             "durum": "VERI_YOK",
             "saglayici": "Bet365ProviderYok",
